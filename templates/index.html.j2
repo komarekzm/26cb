@@ -14,14 +14,28 @@
   padding: clamp(2.5rem, 8vw, 5rem) clamp(1.25rem, 5vw, 2rem) 3.5rem;
 }
 
+/* Tytuł to całe zdanie powitania, nie nagłówek-moloch: mniejszy stopień,
+   serif i spokojna interlinia, żeby czytało się jak dopisek odręczny. */
 h1 {
-  margin: 1.1rem 0 0;
+  margin: 0;
   font-family: var(--serif);
-  font-weight: 500;
-  font-size: clamp(2rem, 7vw, 2.7rem);
-  line-height: 1.05;
-  letter-spacing: -0.03em;
-  text-wrap: balance;
+  font-weight: 400;
+  font-size: clamp(1.34rem, 4.4vw, 1.78rem);
+  line-height: 1.42;
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
+  hyphens: auto;
+  color: var(--ink);
+}
+
+/* Kreska pod powitaniem — oddziela je od zagadki bez ramki i cienia. */
+header::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 1px;
+  margin-top: 1.6rem;
+  background: var(--line);
 }
 
 .puzzle {
