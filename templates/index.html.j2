@@ -8,218 +8,252 @@
 <style>
 {% include "base.css" %}
 
-.wrap {
-  max-width: 34rem;
-  margin: 0 auto;
-  padding: clamp(2.5rem, 8vw, 5rem) clamp(1.25rem, 5vw, 2rem) 3.5rem;
+/* Strona to list na kości: kreski zamiast ramek, trzy rangi pisma, jeden akcent.
+   Kartka do druku ma własny styl — stąd nadpisania tylko tutaj, globalne w base.css. */
+:root {
+  --muted: #66635d;   /* 5,5:1 na kości — podpisy czytelne bez krzyku */
+  --soft: #5f5d58;
+  --ink-soft: #2f3437;
+  --line: #e4e1da;
+  --accent: #8c3226;
 }
 
-/* Tytuł to całe zdanie powitania, nie nagłówek-moloch: mniejszy stopień,
-   serif i spokojna interlinia, żeby czytało się jak dopisek odręczny. */
+.wrap {
+  max-width: 31rem;
+  margin: 0 auto;
+  padding: clamp(2.25rem, 7vw, 4rem) clamp(1.25rem, 5vw, 2rem) 4rem;
+}
+
+/* Powitanie: kreska nagłówkowa, potem trzy linie o trzech różnych rangach. */
+.masthead {
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--ink);
+}
 h1 {
   margin: 0;
   font-family: var(--serif);
   font-weight: 400;
-  font-size: clamp(1.34rem, 4.4vw, 1.78rem);
-  line-height: 1.42;
-  letter-spacing: -0.012em;
+  letter-spacing: -0.015em;
   text-wrap: pretty;
   hyphens: auto;
-  color: var(--ink);
 }
-
-/* Kreska pod powitaniem — oddziela je od zagadki bez ramki i cienia. */
-header::after {
+h1 span { display: block; }
+h1 .l1 {
+  max-width: 22ch;
+  font-size: clamp(1.5rem, 6.2vw, 1.9rem);
+  line-height: 1.2;
+}
+/* Pytanie jako jedyny akcent kolorystyczny — reszta zostaje czarno-biała. */
+h1 .l2 {
+  margin-top: 1rem;
+  font-size: clamp(1.12rem, 4.2vw, 1.28rem);
+  font-style: italic;
+  line-height: 1.35;
+  color: var(--accent);
+}
+h1 .l3 {
+  max-width: 36ch;
+  margin-top: 0.85rem;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--soft);
+}
+/* Krótka kreska zamyka nagłówek i zapowiada zagadkę. */
+.masthead::after {
   content: "";
   display: block;
-  width: 3rem;
+  width: 2.5rem;
   height: 1px;
-  margin-top: 1.6rem;
+  margin-top: 2.1rem;
+  background: var(--ink);
+}
+
+/* Etykieta rozdziału: numer, tytuł i kreska ciągnąca się do prawej krawędzi. */
+.part {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 2.4rem 0 0;
+  font-family: var(--serif);
+  font-size: 1.02rem;
+  font-weight: 500;
+}
+.part .num {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+.part::after {
+  content: "";
+  flex: 1;
+  height: 1px;
   background: var(--line);
 }
 
-.puzzle {
-  margin-top: 2.5rem;
-  padding: clamp(1.4rem, 5vw, 2rem);
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-}
-.puzzle .step:first-of-type { margin-top: 0.4rem; }
-
+/* Notatki: wiszące numery i włoskowate linie jak w brulionie, bez ramki tabelki. */
 .clues {
-  margin: 0.6rem 0 0;
+  margin: 0.75rem 0 0;
   padding: 0;
   list-style: none;
-  counter-reset: clue;
 }
 .clues li {
-  display: flex;
-  gap: 0.7rem;
-  padding: 0.5rem 0;
-  border-bottom: 1px solid var(--line);
-  line-height: 1.55;
+  display: grid;
+  grid-template-columns: 1.3rem 1fr;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0.45rem 0;
 }
-.clues li:last-child { border-bottom: 0; }
+.clues li + li { border-top: 1px dashed #e6e3dc; }
 .clues .num {
-  flex: none;
-  width: 1.1rem;
   font-family: var(--mono);
-  font-size: 0.78rem;
-  color: var(--muted);
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
   text-align: right;
-  padding-top: 0.15rem;
+  color: var(--muted);
 }
-.clues .clue { font-size: 0.95rem; color: #2f3437; }
+.clues .clue {
+  font-size: 0.97rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
 
+/* Rymowanka jako centrum strony: dwie kreski, powietrze, kursywa serif. */
+.riddle {
+  margin: 1.4rem 0 0;
+  padding: 1.5rem 0.25rem;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  text-align: center;
+  font-family: var(--serif);
+  font-size: clamp(1.04rem, 4.2vw, 1.16rem);
+  font-style: italic;
+  line-height: 1.65;
+  color: var(--ink-soft);
+  text-wrap: balance;
+}
+.riddle span { display: block; }
+/* Ostatnia linia to polecenie, nie wiersz — stąd inny krój i kolor. */
+.riddle span:last-child {
+  margin-top: 0.9rem;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-style: normal;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* Bank zaklęć jako kwadratowe kafelki na białym — jedyny „interfejs” obok pola. */
 .bank {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
-  margin: 0.7rem 0 0;
+  margin: 0.95rem 0 0;
   padding: 0;
   list-style: none;
 }
 .bank li {
-  padding: 0.3rem 0.6rem;
+  padding: 0.36rem 0.62rem;
   border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--bone);
+  border-radius: 3px;
+  background: var(--surface);
   font-family: var(--mono);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   letter-spacing: 0.02em;
+  color: var(--ink-soft);
+}
+/* Na szerokim ekranie dziewięć zaklęć układa się w 3×3 — inaczej ostatni
+   kafelek wisi samotnie w rzędzie. Na telefonie zawijanie jest naturalne. */
+@media (min-width: 34rem) {
+  .bank { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem 0.45rem; }
+  .bank li { padding: 0.42rem 0.4rem; text-align: center; }
 }
 
-table.receipts {
-  width: 100%;
-  margin-top: 0.4rem;
-  border-collapse: collapse;
-  font-size: 0.86rem;
+/* Odpowiedź odcięta mocną kreską — to ostatni krok, nie kolejny akapit. */
+.ask-form {
+  margin-top: 2.7rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--ink);
 }
-table.receipts th,
-table.receipts td {
-  padding: 0.34rem 0.3rem;
-  border-bottom: 1px solid var(--line);
-  text-align: right;
-  font-weight: 400;
-}
-table.receipts thead th {
-  font-family: var(--mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-table.receipts thead th:nth-child(2) { text-align: left; }
-table.receipts td.drams, table.receipts td:nth-child(3) { font-family: var(--mono); }
-table.receipts td:nth-child(3),
-table.receipts td:nth-child(4) { font-family: var(--mono); white-space: nowrap; }
-table.receipts tbody th { text-align: left; }
-.riddle {
-  margin: 1.1rem auto 0;
-  max-width: 38ch;
-  text-align: center;
-  font-family: var(--serif);
-  font-size: 1.06rem;
-  font-style: italic;
-  line-height: 1.75;
-  color: #2f3437;
-}
-.riddle span { display: block; }
-.riddle span:last-child { margin-top: 0.5rem; font-style: normal; }
-
-.gloss {
-  margin: 1.1rem 0 0;
-  font-size: 0.82rem;
-  line-height: 1.6;
-  color: var(--muted);
-}
-
-.potion { display: block; font-weight: 500; }
-.flavour {
-  display: block;
-  margin-top: 0.15rem;
-  font-size: 0.74rem;
-  font-style: italic;
-  color: var(--muted);
-}
-
-table.receipts .stamp {
-  width: 1.7rem;
-  text-align: center;
-  font-family: var(--mono);
-  font-weight: 600;
-  color: var(--ink);
-}
-
-form { margin-top: 1.4rem; }
-
 label {
   display: block;
   font-family: var(--mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.14em;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--muted);
 }
-
-.row { display: flex; gap: 0.6rem; margin-top: 0.5rem; }
-
+.row {
+  display: flex;
+  gap: 0.55rem;
+  margin-top: 0.6rem;
+}
 input[type="text"] {
   flex: 1;
   min-width: 0;
-  padding: 0.7rem 0.8rem;
+  min-height: 46px;
+  padding: 0 0.85rem;
   border: 1px solid #dcd9d2;
-  border-radius: 6px;
-  background: var(--bone);
+  border-radius: 4px;
+  background: var(--surface);
   color: var(--ink);
   font-family: var(--mono);
   font-size: 1rem;
+  letter-spacing: 0.08em;
 }
-input[type="text"]:focus {
-  outline: none;
+input[type="text"]::placeholder { color: #6f6c66; letter-spacing: 0.02em; }
+input[type="text"]:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
   border-color: var(--ink);
-  background: var(--surface);
 }
-
 button {
-  padding: 0.7rem 1.1rem;
-  border: 0;
-  border-radius: 6px;
+  min-height: 46px;
+  padding: 0 1.15rem;
+  border: 1px solid var(--ink);
+  border-radius: 4px;
   background: var(--ink);
   color: #fff;
-  font-family: var(--sans);
-  font-size: 0.95rem;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   cursor: pointer;
 }
-button:hover { background: #333; }
-button:active { transform: scale(0.98); }
+button:hover { background: #2a2a2a; }
+button:active { transform: scale(0.985); }
+button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
 .status {
   min-height: 1.4rem;
-  margin: 0.7rem 0 0;
-  font-size: 0.86rem;
+  margin: 0.75rem 0 0;
+  font-size: 0.84rem;
   line-height: 1.5;
-  color: var(--muted);
+  color: var(--soft);
 }
 .status[data-state="error"] { color: #9f2f2d; }
 
+/* Kupon pojawia się po haśle: jedyny biały kartonik z ramką na stronie. */
 .ticket {
-  margin: 2rem 0 0;
-  padding: clamp(1.6rem, 6vw, 2.5rem);
+  margin: 2.4rem 0 0;
+  padding: clamp(1.5rem, 6vw, 2.25rem);
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 6px;
   text-align: center;
 }
 .ticket[hidden] { display: none; }
 .text:empty { display: none; }
 .text {
   margin: 0 auto 1.4rem;
-  max-width: 30ch;
+  max-width: 28ch;
   font-family: var(--serif);
-  font-size: 1.15rem;
-  line-height: 1.5;
+  font-size: 1.12rem;
+  line-height: 1.55;
+  text-wrap: pretty;
 }
 .qr:empty { display: none; }
 .qr { width: min(15rem, 62vw); margin: 0 auto; }
@@ -235,7 +269,7 @@ button:active { transform: scale(0.98); }
   max-width: 28ch;
   font-size: 0.82rem;
   line-height: 1.55;
-  color: var(--muted);
+  color: var(--soft);
 }
 
 .rise {
@@ -248,30 +282,30 @@ button:active { transform: scale(0.98); }
 </head>
 <body>
 <main class="wrap">
-  <header>
-    <h1 class="rise">{{ page.title }}</h1>
+  <header class="masthead">
+    <h1 class="rise">{% for line in greeting %}<span class="l{{ loop.index }}">{{ line }}</span>{% endfor %}</h1>
   </header>
 
   <section class="puzzle rise" style="--i:1">
-    <h2 class="step"><span>I</span> Notatki bez nazw</h2>
+    <h2 class="part"><span class="num">I</span><span class="label">Notatki bez nazw</span></h2>
     <ol class="clues">
       {% for clue in puzzle.clues %}
       <li><span class="num">{{ loop.index }}</span><span class="clue">{{ clue.text }}</span></li>
       {% endfor %}
     </ol>
 
-    <h2 class="step"><span>II</span> Co mówi mistrz eliksirów</h2>
+    <h2 class="part"><span class="num">II</span><span class="label">Co mówi mistrz eliksirów</span></h2>
     <div class="riddle">
       {% for line in riddle %}<span>{{ line }}</span>
       {% endfor %}
     </div>
 
-    <h2 class="step"><span>III</span> Zaklęcia do wyboru</h2>
+    <h2 class="part"><span class="num">III</span><span class="label">Zaklęcia do wyboru</span></h2>
     <ul class="bank">
       {% for spell in puzzle.bank %}<li>{{ spell }}</li>{% endfor %}
     </ul>
 
-    <form id="unlock" autocomplete="off" novalidate>
+    <form id="unlock" class="ask-form" autocomplete="off" novalidate>
       <label for="answer">Słowo z pierwszych liter</label>
       <div class="row">
         <input id="answer" name="answer" type="text" placeholder="{{ puzzle.word | length }} liter"
@@ -292,7 +326,7 @@ button:active { transform: scale(0.98); }
 </main>
 
 <noscript>
-  <p style="max-width:34rem;margin:0 auto 3rem;padding:0 1.5rem;color:#787774">
+  <p style="max-width:31rem;margin:0 auto 3rem;padding:0 1.5rem;color:#5f5d58">
     Wiadomość odszyfrowuje się w przeglądarce, więc bez JavaScriptu się nie pokaże.
   </p>
 </noscript>

@@ -135,8 +135,16 @@ def main() -> None:
         lstrip_blocks=True,
     )
 
+    # Powitanie trzymamy w configu jako listę linii (strona nadaje im hierarchię),
+    # ale <title> i kartka potrzebują jednego ciągu — sklejamy je tutaj.
+    greeting = cfg["page"]["title"]
+    if isinstance(greeting, str):
+        greeting = [greeting]
+    page = {**cfg["page"], "title": " ".join(greeting)}
+
     common = {
-        "page": cfg["page"],
+        "page": page,
+        "greeting": greeting,
         "gift": cfg["gift"],
         "voucher": cfg["voucher"],
         "card": cfg["card"],

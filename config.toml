@@ -7,7 +7,13 @@
 # Musi mieć postać <user>.github.io/<repo>: stąd deploy bierze miejsce pushu.
 url = "komarekzm.github.io/26cb"
 # Tytuł strony i nagłówek na kartce — jedna tajemnica, bez zdradzania prezentu.
-title = "Gratulacje siostrzyczko udało Ci się rozwiązać kolejną zagadkę!!! Jak tam się bawisz?? Mam nadzieję że dobrze bo czas na następną zagadkę, no bo jak xd"
+# Trzy elementy to jedna treść rozłożona na trzy oddechy (strona daje każdej
+# linii własną rangę); build skleja je spacjami do <title> i nagłówka kartki.
+title = [
+  "Gratulacje siostrzyczko udało Ci się rozwiązać kolejną zagadkę!!!",
+  "Jak tam się bawisz??",
+  "Mam nadzieję że dobrze bo czas na następną zagadkę, no bo jak xd",
+]
 # Przy true build ostrzega, że kupon w kupon.txt jest zastępczy (na stronie nic nie widać).
 test_mode = true
 
@@ -18,7 +24,7 @@ headline = "Godzina i kwadrans w Hogwarcie"
 note = "Pokaż ten kod przy rezerwacji albo wpisz go w polu „kod rabatowy” na lock.me."
 redeem_url = "https://lock.me/pl/poland/wielkopolskie/poznan/escape-room/find-a-way-2/11574-sladami-harryego"
 # Co strona mówi po poprawnym haśle. QR leży pod monitorem, nie tutaj.
-location = "Słowo zna już całą drogę. Nie pod monitorem — obok, na blacie, u samej stopy monitora. Tam leży pieczęć, po którą przyszłaś."
+location = "Słowo zna już całą drogę. Leży tam, gdzie kurz nie dochodzi — pod monitorem, razem z pieczęcią, po którą przyszłaś."
 
 # ── Zagadka ───────────────────────────────────────────────────────────────────
 # Jedno źródło prawdy: hasło to słowo złożone z liter na kwitach, ustawionych
