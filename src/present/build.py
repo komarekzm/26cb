@@ -137,7 +137,7 @@ def main() -> None:
 
     common = {
         "page": cfg["page"],
-        "gift": {**cfg["gift"], "lead": cfg["gift"]["lead"].format(name=cfg["page"]["name"])},
+        "gift": cfg["gift"],
         "voucher": cfg["voucher"],
         "card": cfg["card"],
         "puzzle": puzzle,

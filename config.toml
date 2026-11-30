@@ -6,16 +6,13 @@
 # Bez "https://" i bez ukośnika na końcu. Kartka koduje CAŁY ten adres numerami liter.
 # Musi mieć postać <user>.github.io/<repo>: stąd deploy bierze miejsce pushu.
 url = "komarekzm.github.io/26cb"
-# Imię w wołaczu; trafia do leada przez {name}.
-name = "Siostro"
-title = "Koperta pierwsza"
-# Przy true strona pokazuje pasek z ostrzeżeniem, że kupon jest zastępczy.
+# Tytuł strony i nagłówek na kartce — jedna tajemnica, bez zdradzania prezentu.
+title = "Urodziny pod pieczęcią"
+# Przy true build ostrzega, że kupon w kupon.txt jest zastępczy (na stronie nic nie widać).
 test_mode = true
 
 [gift]
 headline = "Godzina i kwadrans w Hogwarcie"
-lead = "{name}, to nie jest zwykła kartka. Pod tym kodem czeka escape room: „Śladami Harry'ego” w Poznaniu, 75 minut w świecie magii. Ekipa od dwóch do czterech osób, termin ustalicie przy rezerwacji."
-meta = ["Małe Garbary 2, Poznań", "75 minut", "2–4 osoby"]
 
 [voucher]
 note = "Pokaż ten kod przy rezerwacji albo wpisz go w polu „kod rabatowy” na lock.me."

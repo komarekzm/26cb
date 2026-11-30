@@ -1,12 +1,10 @@
-/* Wspólne CSS strony i karty. Paleta: ciepła kość, off-black, jeden pastel na ostrzeżenie. */
+/* Wspólne CSS strony i karty. Paleta: ciepła kość i off-black. */
 :root {
   --bone: #f7f6f3;
   --surface: #ffffff;
   --line: #eaeaea;
   --ink: #111111;
   --muted: #787774;
-  --note-bg: #fbf3db;
-  --note-ink: #956400;
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   --sans: "Helvetica Neue", Helvetica, system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", "DejaVu Sans Mono", monospace;
