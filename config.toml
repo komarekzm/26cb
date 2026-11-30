@@ -24,7 +24,7 @@ headline = "Godzina i kwadrans w Hogwarcie"
 note = "Pokaż ten kod przy rezerwacji albo wpisz go w polu „kod rabatowy” na lock.me."
 redeem_url = "https://lock.me/pl/poland/wielkopolskie/poznan/escape-room/find-a-way-2/11574-sladami-harryego"
 # Co strona mówi po poprawnym haśle. QR leży pod monitorem, nie tutaj.
-location = "Słowo zna już całą drogę. Leży tam, gdzie kurz nie dochodzi — pod monitorem, razem z pieczęcią, po którą przyszłaś."
+location = "Znakomicie! Ostatni krok nie jest na ekranie, lecz tam, gdzie ekran spotyka podłogę — a za nim nieskończone pętle."
 
 # ── Zagadka ───────────────────────────────────────────────────────────────────
 # Jedno źródło prawdy: hasło to słowo złożone z liter na kwitach, ustawionych
